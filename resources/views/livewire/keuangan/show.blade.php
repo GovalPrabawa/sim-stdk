@@ -39,7 +39,7 @@
                 </div>
             </div>
             <x-button class="mt-2 button btn-delete">
-                <a href="{{ route('inventaris.index') }}">Back</a>
+                <a href="{{ route('keuangan.index') }}">Back</a>
             </x-button>
         </div>
     </div>

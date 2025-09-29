@@ -5,22 +5,32 @@
         </x-slot:logout>
     </x-header>
 
-    <div class="p-3">
-        <div class="col-md-12 d-flex justify-content-between">
-            @if (Auth::user()->hasManagementRoleForKeuangan())
-                <x-button class="mb-2 button-add">
-                    <a href="{{ route('keuangan.create') }}">Tambah Keuangan</a>
-                </x-button>
-            @endif
+    <div class="p-md-3 ps-2">
+        <div class="col-md-12 d-md-flex d-sm-block justify-content-between">
+            <div class="col-md-3">
+                @if (Auth::user()->hasManagementRoleForKeuangan())
+                    <x-button class="mb-2 button-add">
+                        <a href="{{ route('keuangan.create') }}">Tambah Keuangan</a>
+                    </x-button>
+                @endif
+            </div>
+            <div class="col-md-9 d-md-flex d-sm-block justify-content-end">
+                <div class="mb-2 px-md-2 mb-md-0">
+                    <p class="m-0 btn btn-info">Total Pemasukan : {{ $totalPemasukan }}</p>
+                </div>
+                <div class="mb-2 px-md-2 mb-md-0">
+                    <p class="m-0 btn btn-success">Total Selisih : {{ $totalSelisih }}</p>
+                </div>
+                <div class="mb-2 px-md-2 mb-md-0">
+                    <p class="m-0 btn btn-warning">Total Pengeluaran : {{ $totalPengeluaran }}</p>
+                </div>
+            </div>
 
         </div>
-        <p>Total Pemasukan : {{ $totalPemasukan }}</p>
-        <p>Total Pengeluaran : {{ $totalPengeluaran }}</p>
-        <p>Total Selisih : {{ $totalSelisih }}</p>
-        <div class="pb-5">
+        <div class="pb-5 mt-2">
             <div class="p-2 border shadow-table rounded-3">
                 <div class="pt-2 col-md-12">
-                    <div class="mb-3 d-md-flex d-sm-block justify-content-md-between">
+                    <div class="row">
                         <div class="col-md-8 mb-sm-2 text-start">
                             <div class="align-items-center d-flex col-md-2">
                                 <div>Show</div>
@@ -35,14 +45,14 @@
                                 <div>Entries</div>
                             </div>
                         </div>
-                        <div class="col-md-4 text-sm-start text-md-end">
+                        <div class="col-md-4 col-sm-12 text-start text-md-end">
                             <label for="search" class="form-label">Search:</label>
                             <input type="text" id="search" class="form-control d-inline-block form-select-sm"
                                 style="width: 200px;" wire:model.live.debounce.300ms="search">
                         </div>
                     </div>
                 </div>
-                <div class="pb-3 col-md-12">
+                <div class="pb-3 mt-2 mt-md-0 col-md-12 table-responsive">
                     <table class="table table-sortable table-bordered ">
                         <thead class="">
                             <tr>
@@ -56,7 +66,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @foreach ($cashes as $key => $cash)
+                            @forelse ($cashes as $key => $cash)
                                 <tr wire:key="{{ $cash->id }}">
                                     <td>{{ $cashes->firstItem() + $key }}</td>
                                     <td>{{ ucwords($cash->activity->judul) }}</td>
@@ -115,7 +125,11 @@
                                         @endif
                                     </td>
                                 </tr>
-                            @endforeach
+                            @empty
+                                <tr>
+                                    <td colspan="7" class="text-center fw-medium">Belum ada data keuangan</td>
+                                </tr>
+                            @endforelse
                         </tbody>
                     </table>
                     <div class="mx-2 mt-2 d-flex justify-content-between align-items-center">

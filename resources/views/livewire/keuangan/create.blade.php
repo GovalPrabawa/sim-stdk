@@ -30,35 +30,32 @@
                                 </div>
                                 <div class="mb-3 col-md-6">
                                     <label for="pengeluaran" class="form-label">Pengeluaran</label>
-                                    <input type="text" class="form-control" id="pengeluaran"
+                                    <input type="text"
+                                        class="form-control @error('pengeluaran') is-invalid @enderror" id="pengeluaran"
                                         wire:model='pengeluaran'>
-                                    <div style="color: red; font-size: 12px">
-                                        @error('pengeluaran')
-                                            <small class="text-danger">{{ $message }}</small>
-                                        @enderror
-                                    </div>
+                                    @error('pengeluaran')
+                                        <small class="text-danger">{{ $message }}</small>
+                                    @enderror
                                 </div>
                                 <div class="mb-3 col-md-6">
                                     <label for="pemasukan" class="form-label">Pemasukan</label>
-                                    <input type="text" class="form-control" id="pemasukan" wire:model='pemasukan'>
-                                    <div style="color: red; font-size: 12px">
-                                        @error('pemasukan')
-                                            <small class="text-danger">{{ $message }}</small>
-                                        @enderror
-                                    </div>
+                                    <input type="text" class="form-control @error('pemasukan') is-invalid @enderror"
+                                        id="pemasukan" wire:model='pemasukan'>
+                                    @error('pemasukan')
+                                        <small class="text-danger">{{ $message }}</small>
+                                    @enderror
                                 </div>
                                 <div class="mb-3 col-md-6">
                                     <label for="tanggal" class="form-label">Tanggal</label>
-                                    <input type="text" class="form-control" id="tanggal" wire:model='tanggal'>
-                                    <div style="color: red; font-size: 12px">
-                                        @error('tanggal')
-                                            <small class="text-danger">{{ $message }}</small>
-                                        @enderror
-                                    </div>
+                                    <input type="text" class="form-control @error('tanggal') is-invalid @enderror"
+                                        id="tanggal" wire:model='tanggal'>
+                                    @error('tanggal')
+                                        <small class="text-danger">{{ $message }}</small>
+                                    @enderror
                                 </div>
                                 <div class="mt-1 justify-content-between d-flex">
                                     <button type="button" class="button btn-delete"><a
-                                            href="{{ route('anggota.index') }}">Back</a></button>
+                                            href="{{ route('keuangan.index') }}">Back</a></button>
                                     {{-- <x-button type="submit" class="button btn-update">Submit</x-button> --}}
                                     <button type="submit" class="button btn-update">Submit</button>
                                 </div>
