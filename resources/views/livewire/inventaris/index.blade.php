@@ -51,13 +51,20 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @foreach ($items as $key => $item)
+                            @forelse ($items as $key => $item)
                                 <tr wire:key="{{ $item->id }}">
                                     <td>{{ $items->firstItem() + $key }}</td>
                                     <td>{{ $item->barang }}</td>
                                     <td>{{ $item->harga }}</td>
                                     <td>{{ $item->jumlah }}</td>
-                                    <td>{{ $item->kondisi->label() }}</td>
+                                    <td>
+                                        @if ($item->kondisi === \App\Enums\KondisiEnum::Baik)
+                                            <span class="badge bg-success">{{ $item->kondisi->label() }}</span>
+                                        @elseif ($item->kondisi === \App\Enums\KondisiEnum::Rusak)
+                                            <span class="badge bg-danger">{{ $item->kondisi->label() }}</span>
+                                        @endif
+                                    </td>
+
                                     <td>
                                         {{-- button detail --}}
                                         <button class="mr-1 mb-md-1 button btn-detail">
@@ -109,7 +116,11 @@
                                         @endif
                                     </td>
                                 </tr>
-                            @endforeach
+                            @empty
+                                <tr>
+                                    <td colspan="6" class="text-center fw-medium">Belum ada data inventaris</td>
+                                </tr>
+                            @endforelse
                         </tbody>
                     </table>
                     <div class="mx-2 mt-2 d-flex justify-content-between align-items-center">
