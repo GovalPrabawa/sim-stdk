@@ -7,75 +7,6 @@
             </x-slot:logout>
         </x-header>
 
-        <!-- Flash Message khusus untuk halaman anggota.index -->
-        {{-- <div class="p-3">
-
-            <div class="pb-5">
-                <div class="p-2 border shadow-table rounded-3">
-                    <div class="row align-items-center">
-                        <h2 class="my-4 text-center">{{ $user->nama }}</h2>
-                        <div class="mb-4 mb-md-0 col-lg-5">
-                            <img src="{{ $user->foto }}" alt="foto profil {{ $user->nama }}"
-                                class="mx-auto rounded-3 d-block img-fluid">
-                        </div>
-                        <div class="col-lg-7 ">
-                            <div class="col-md-12">
-                                <table class="table table-bordered ">
-                                    <thead>
-                                        <tr>
-                                            <th style="width: 20%; scope="col">Nama</th>
-                                            <td style="width: 80%;">{{ ucwords($user->nama) }}</td>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <th scope="row">Email</th>
-                                            <td>{{ $user->email }}</td>
-
-                                        </tr>
-                                        <tr>
-                                            <th scope="row">Umur</th>
-                                            <td>{{ $user->umur }}</td>
-
-                                        </tr>
-                                        <tr>
-                                            <th scope="row">Pekerjaan</th>
-                                            <td>{{ ucwords($user->pekerjaan) }}</td>
-                                        </tr>
-                                        <tr>
-                                            <th scope="row">Alamat</th>
-                                            <td>{{ ucwords($user->alamat) }}</td>
-                                        </tr>
-                                        <tr>
-                                            <th scope="row">No Telepon</th>
-                                            <td>{{ $user->no_telepon }}</td>
-                                        </tr>
-                                        <tr>
-                                            <th scope="row">Jabatan</th>
-                                            <td>{{ $user->jabatan->label() }}</td>
-                                        </tr>
-                                        <tr>
-                                            <th scope="row">status</th>
-                                            <td>{{ $user->status->label() }}</td>
-                                        </tr>
-                                        <tr>
-                                            <th scope="row">Jenis Kelamin</th>
-                                            <td>{{ $user->jenis_kelamin->label() }}</td>
-                                        </tr>
-
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-12 d-flex justify-content-between">
-                    <x-button class="mt-3 mb-2 text-white btn btn-delete"><a
-                            href="{{ route('anggota.index') }}">Back</a></x-button>
-                </div>
-            </div>
-        </div> --}}
-
         <div class="container">
             <div class="row">
                 @if ($user->foto)
@@ -135,7 +66,11 @@
                     </div>
                 </div>
             </div>
+            <div class="col-md-12 ">
+                <x-button class="mt-2 mb-2 text-white btn btn-delete">
+                    <a href="{{ route('anggota.index') }}">Back</a>
+                </x-button>
+            </div>
         </div>
     </div>
-</div>
 </div>

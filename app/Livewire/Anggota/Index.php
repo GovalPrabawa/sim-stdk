@@ -51,18 +51,17 @@ class Index extends Component
                 ->orWhere('jabatan', 'like', '%' . $this->search . '%');
         })
             ->whereIn('jabatan', ['ketua', 'wakil ketua', 'sekretaris', 'bendahara', 'anggota']) // filter hanya jabatan tertentu
-            ->orderByRaw("FIELD(jabatan, 'ketua', 'wakil ketua', 'sekretaris', 'bendahara', 'anggota')");
+            ->orderByRaw("FIELD(jabatan, 'ketua', 'wakil ketua', 'sekretaris', 'bendahara', 'anggota')")
+            ->orderByRaw("FIELD(status, 'aktif', 'tidak aktif', 'menikah', 'meninggal')"); // urutkan berdasarkan status
 
-        $total = $query->count(); // jumlah total hasil pencarian
+        $total = $query->count();
 
         $users = $query->simplePaginate($this->perPage);
 
-        // hitung current page, start dan end
         $currentPage = $users->currentPage();
-        $count = $users->count(); // jumlah item di halaman ini
+        $count = $users->count();
         $start = ($currentPage - 1) * $this->perPage + 1;
         $end = $start + $count - 1;
-
 
         return view('livewire.anggota.index', [
             'users' => $users,
