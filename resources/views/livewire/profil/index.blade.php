@@ -56,9 +56,15 @@
                         </div>
                     </div>
                 </div>
+                <div class="text-end">
+                    <a class="mt-3 btn btn-success" href='{{ route('profil.update') }}'>Update Profil</a>
+                    <a class="mt-3 btn btn-warning" href="{{ route('profil.password') }}">Ganti Password</a>
+                </div>
+
+
+
             </div>
 
-            <a href="{{ route('profil.update') }}" class="text-white text-decoration-none">Update Profil</a>
         </div>
     </div>
 </div>

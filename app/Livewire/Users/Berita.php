@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Users;
 
+use App\Models\News;
 use Livewire\Component;
 use Livewire\Attributes\Layout;
 
@@ -11,6 +12,9 @@ class Berita extends Component
 
     public function render()
     {
-        return view('livewire.users.berita');
+        $news = News::where('status', 'show')
+            ->latest()
+            ->get();
+        return view('livewire.users.berita', compact('news'));
     }
 }

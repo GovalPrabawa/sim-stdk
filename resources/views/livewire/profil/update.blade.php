@@ -92,20 +92,14 @@
                                 </div>
 
                                 <div class="mt-1 justify-content-between d-flex">
-                                    <x-button type="button" class="button btn-delete"><a
-                                            href="{{ route('anggota.index') }}">Back</a></x-button>
-                                    <x-button type="submit" class="button btn-update">Submit</x-button>
+                                    <a class="mt-3 btn btn-danger" href='{{ route('profil.index') }}'>Back</a>
+                                    <button type="submit" class="mt-3 btn btn-primary">Update</button>
                                 </div>
-
                             </div>
                         </div>
-
                     </form>
-
                 </div>
             </div>
         </div>
-
     </div>
-
 </div>
