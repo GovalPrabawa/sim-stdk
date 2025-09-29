@@ -24,7 +24,7 @@
                         </div>
                         <div class="col-md-12 d-flex justify-content-between">
                             <x-button class="mt-2 mb-2 text-white btn btn-delete">
-                                <a href="{{ route('kegiatan.index') }}">Back</a>
+                                <a href="{{ route('berita.index') }}">Back</a>
                             </x-button>
                         </div>
                     </div>

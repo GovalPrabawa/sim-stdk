@@ -12,61 +12,52 @@
                     <div class="mb-3">
                         <h2>Tambah Berita</h2>
                     </div>
-                    <form wire:submit="updateberita" enctype="multipart/form-data">
+                    <form wire:submit.prevent="updateberita" enctype="multipart/form-data">
                         <div class="col-md-12">
                             <div class="row">
                                 <div class="mb-3 col-md-6 col-sm-12">
                                     <label for="judul" class="form-label">Judul
                                         Berita</label>
-                                    <input type="text" class="form-control" id="judul" wire:model='judul'>
-                                    <div style="color: red; font-size: 12px">
-                                        @error('judul')
-                                            <small class="text-danger">{{ $message }}</small>
-                                        @enderror
-                                    </div>
+                                    <input type="text" class="form-control @error('judul') is-invalid @enderror"
+                                        id="judul" wire:model='judul'>
+                                    @error('judul')
+                                        <small class="text-danger">{{ $message }}</small>
+                                    @enderror
                                 </div>
                                 <div class="mb-3 col-md-6">
                                     <label for="tanggal" class="form-label">Tanggal</label>
-                                    <input type="text" class="form-control" id="tanggal" wire:model='tanggal'>
-                                    <div style="color: red; font-size: 12px">
-                                        @error('tanggal')
-                                            <small class="text-danger">{{ $message }}</small>
-                                        @enderror
-                                    </div>
+                                    <input type="text" class="form-control @error('tanggal') is-invalid @enderror"
+                                        id="tanggal" wire:model='tanggal'>
+                                    @error('tanggal')
+                                        <small class="text-danger">{{ $message }}</small>
+                                    @enderror
                                 </div>
                                 <div class="mb-3 col-md-6">
                                     <label for="status" class="form-label">Status</label>
-                                    <select class="form-select" id="status" wire:model='status'>
-                                        <option selected>Pilih Status</option>
-                                        @foreach (App\Enums\StatusEnum::cases() as $status)
-                                            <option value="{{ $status->value }}">{{ $status->value }}</option>
+                                    <select class="form-select" id="status" wire:model="status">
+                                        @foreach (App\Enums\StatusEnum::cases() as $st)
+                                            <option value="{{ $st->value }}">{{ $st->value }}</option>
                                         @endforeach
                                     </select>
-                                    <div style="color: red; font-size: 12px">
-                                        @error('status')
-                                            <small class="text-danger">{{ $message }}</small>
-                                        @enderror
-                                    </div>
+                                    @error('status')
+                                        <small class="text-danger">{{ $message }}</small>
+                                    @enderror
                                 </div>
 
                                 <div class="mb-3 col-md-6">
                                     <label for="foto" class="form-label">Foto</label>
                                     <input class="form-control" type="file" id="foto" wire:model='foto'>
-                                    <div style="color: red; font-size: 12px">
-                                        @error('foto')
-                                            <small class="text-danger">{{ $message }}</small>
-                                        @enderror
-                                    </div>
+                                    @error('foto')
+                                        <small class="text-danger">{{ $message }}</small>
+                                    @enderror
                                 </div>
 
                                 <div class="mb-3 col-md-12" wire:ignore>
                                     <label for="keterangan" class="form-label">Keterangan</label>
                                     <textarea id="summernote" name="keterangan" class="form-control" wire:model='keterangan'></textarea>
-                                    <div style="color: red; font-size: 12px">
-                                        @error('keterangan')
-                                            <small class="text-danger">{{ $message }}</small>
-                                        @enderror
-                                    </div>
+                                    @error('keterangan')
+                                        <small class="text-danger">{{ $message }}</small>
+                                    @enderror
                                 </div>
 
                                 <div class="mt-1 justify-content-between d-flex">
@@ -77,11 +68,12 @@
                                 </div>
                             </div>
                         </div>
-                    </form>
                 </div>
+                </form>
             </div>
         </div>
     </div>
+</div>
 </div>
 
 @push('scripts')
