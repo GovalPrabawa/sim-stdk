@@ -1,138 +1,86 @@
-{{-- <div>
-    <div class="card">
-        <div class="card-body">
-            <h5 class="card-title">Register</h5>
-            <form wire:submit="register">
-                <div class="mb-4">
-                    <label for="email" class="form-label">Email</label>
-                    <input type="email" name="email" id="email" class="form-control" wire:model="email">
-                    @error('email')
-                        <small class="mt-1 d-block text-danger">{{ $message }}</small>
-                    @enderror
+<div>
+    {{-- Main Container --}}
+    <!----------------------- Main Container -------------------------->
+    <div class="container d-flex justify-content-center align-items-center min-vh-100">
+        <!----------------------- Login Container -------------------------->
+        <div class="p-3 bg-white border shadow row rounded-5 box-area">
+            <!--------------------------- Left Box ----------------------------->
+            <div class="col-md-6 rounded-4 d-flex justify-content-center align-items-center flex-column left-box"
+                style="background: #103cbe;">
+                <div class="mb-3 featured-image">
+                    <img class="" src="{{ asset('img/stdk-logo-2.png') }}" class="img-fluid" style="width: 250px;">
                 </div>
-                <div class="mb-4">
-                    <label for="password" class="form-label">Password</label>
-                    <input type="password" name="password" id="password" class="form-control" wire:model="password">
-                    @error('password')
-                        <small class="mt-1 d-block text-danger">{{ $message }}</small>
-                    @enderror
-                </div>
-                <button type="submit" class="btn btn-primary">
-                    Sign Up
-                </button>
-            </form>
-        </div>
-    </div>
-</div> --}}
-
-<div class="col-md-12">
-    <div class="d-flex justify-content-center">
-        <div class="col-md-9">
-            <div class="p-5 border rounded-3 shadow-table" style="background-color: #fffffe">
-                <div class="mb-3">
-                    <h2>Register</h2>
-                </div>
-                <form wire:submit="register" enctype="multipart/form-data">
-                    <div class="col-md-12">
-                        <div class="row">
-                            <div class="mb-3 col-md-6 col-sm-12">
-                                <label for="nama" class="form-label">Nama
-                                    Lengkap</label>
-                                <input type="text" class="form-control" id="nama" wire:model='nama'>
-                                <div style="color: red; font-size: 12px">
-                                    @error('nama')
-                                        <small class="text-danger">{{ $message }}</small>
-                                    @enderror
-                                </div>
-                            </div>
-                            <div class="mb-3 col-md-6">
-                                <label for="email" class="form-label">Email</label>
-                                <input type="email" class="form-control" id="email" wire:model='email'>
-                                <div style="color: red; font-size: 12px">
-                                    @error('email')
-                                        <small class="text-danger">{{ $message }}</small>
-                                    @enderror
-                                </div>
-                            </div>
-                            <div class="mb-3 col-md-6">
-                                <label for="umur" class="form-label">Umur</label>
-                                <input type="text" class="form-control" id="umur" wire:model='umur'>
-                                <div style="color: red; font-size: 12px">
-                                    @error('umur')
-                                        <small class="text-danger">{{ $message }}</small>
-                                    @enderror
-                                </div>
-
-                            </div>
-                            <div class="mb-3 col-md-6">
-                                <label for="pekerjaan" class="form-label">Pekerjaan</label>
-                                <input type="text" class="form-control" id="pekerjaan" wire:model='pekerjaan'>
-                                <div style="color: red; font-size: 12px">
-                                    @error('pekerjaan')
-                                        <small class="text-danger">{{ $message }}</small>
-                                    @enderror
-                                </div>
-
-                            </div>
-                            <div class="mb-3 col-md-6">
-                                <label for="alamat" class="form-label">Alamat</label>
-                                <input type="text" class="form-control" id="alamat" wire:model='alamat'>
-                                <div style="color: red; font-size: 12px">
-                                    @error('alamat')
-                                        <small class="text-danger">{{ $message }}</small>
-                                    @enderror
-                                </div>
-                            </div>
-                            <div class="mb-3 col-md-6">
-                                <label for="no_telepon" class="form-label">No. Telepon</label>
-                                <input type="text" class="form-control" id="no_telepon" wire:model='no_telepon'>
-                                <div style="color: red; font-size: 12px">
-                                    @error('no_telepon')
-                                        <small class="text-danger">{{ $message }}</small>
-                                    @enderror
-                                </div>
-                            </div>
-
-
-                            <div class="mb-3 col-md-6">
-                                <label class="form-label" for="jenis_kelamin">Jenis Kelamin</label>
-                                <select class="form-select" id="jenis_kelamin" wire:model='jenis_kelamin'>
-                                    <option selected>Pilih Jenis Kelamin</option>
-                                    <option value="laki laki">Laki - Laki</option>
-                                    <option value="perempuan">Perempuan</option>
-                                </select>
-                                <div style="color: red; font-size: 12px">
-                                    @error('jenis_kelamin')
-                                        <small class="text-danger">{{ $message }}</small>
-                                    @enderror
-                                </div>
-                            </div>
-                            {{-- Password --}}
-                            <div class="mb-3 col-md-6">
-                                <label for="password" class="form-label">Password</label>
-                                <input type="password" name="password" id="password" class="form-control"
-                                    wire:model="password">
+                <p class="text-white" style="font-family: 'Courier New', Courier, monospace; font-weight: 600;">
+                    STT Dharma Kahuripan</p>
+                <small class="text-center text-white text-wrap d-md-block"
+                    style="width: 17rem;font-family: 'Courier New', Courier, monospace;">Sign up untuk seluruh anggota
+                    STT Dharma Kahuripan</small>
+            </div>
+            <!-------------------- ------ Right Box ---------------------------->
+            <div class="col-md-6 right-box">
+                <div class="row align-items-center">
+                    <form wire:submit="register" enctype="multipart/form-data">
+                        <div class="mb-4 header-text">
+                            <h2>Om Swastyastu</h2>
+                            <p>Selamat datang di sistem informasi STT Dharma Kahuripan🙏</p>
+                        </div>
+                        {{-- email --}}
+                        <div class="mb-3 ">
+                            <input type="text" class="form-control form-control-lg bg-light fs-6"
+                                placeholder="Nama lengkap" wire:model="nama" required value="{{ old('nama') }}">
+                            @error('nama')
+                                <small class="mt-1 d-block text-danger">{{ $message }}</small>
+                            @enderror
+                        </div>
+                        <div class="mb-3 ">
+                            <input type="text" class="form-control form-control-lg bg-light fs-6" placeholder="Email"
+                                wire:model="email" required value="{{ old('email') }}">
+                            @error('email')
+                                <small class="mt-1 d-block text-danger">{{ $message }}</small>
+                            @enderror
+                        </div>
+                        {{-- password --}}
+                        <div class="mb-3">
+                            <input type="password" class="form-control form-control-lg bg-light fs-6"
+                                placeholder="Password" wire:model="password">
+                            <div>
                                 @error('password')
                                     <small class="mt-1 d-block text-danger">{{ $message }}</small>
                                 @enderror
                             </div>
 
-                            {{-- Confirm Password --}}
-                            <div class="mb-3 col-md-6">
-                                <label for="password_confirmation" class="form-label">Confirm Password</label>
-                                <input type="password" name="password_confirmation" id="password_confirmation"
-                                    class="form-control" wire:model="password_confirmation">
-                                @error('password_confirmation')
+                        </div>
+                        {{-- Confirm password --}}
+                        <div class="mb-3">
+                            <input type="password" class="form-control form-control-lg bg-light fs-6"
+                                placeholder="Confirm password" wire:model="password_confirmation">
+                            <div>
+                                @error('confirm_password')
                                     <small class="mt-1 d-block text-danger">{{ $message }}</small>
                                 @enderror
                             </div>
-                            <div class="text-end">
-                                {{-- <x-button type="submit" class="button btn-update">Submit</x-button> --}}
-                                <button type="submit" class="button btn-update">Sign Up</button>
-                            </div>
                         </div>
-                    </div>
-                </form>
+                        <div class="input-group">
+                            <button type="submit" class="btn btn-lg btn-primary w-100 fs-6">Sign Up</button>
+                        </div>
+                        <div class="my-2 text-center">
+                            <p class="m-0">Atau</p>
+                        </div>
+                        <div class="mb-3 input-group">
+                            <a href="{{ route('auth.google.redirect') }}" class="btn btn-lg btn-light w-100 fs-6">
+                                <img src="{{ asset('img/google.png') }}" style="width: 20px"
+                                    class="me-2" /><small>Sign Up
+                                    Dengan
+                                    Google</small>
+                            </a>
+                        </div>
+                        <div class="row">
+                            <small>Sudah punya akun? <a class="text-decoration-none" wire:navigate
+                                    href="{{ route('login') }}">Sign
+                                    In</a></small>
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
     </div>
