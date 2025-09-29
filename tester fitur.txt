@@ -1,0 +1,44 @@
+1.Anggota
+tambah ✔
+edit ✔
+show ✔
+delete ✔
+verifikasi ✔
+    
+2.absesni 
+edit ✔
+show ✔
+delete ✔
+
+3.kegiatan
+tambah ✔
+edit ✔
+show ✔
+delete ✔
+
+4.keuangan
+tambah ✔
+edit ✔
+show ✔
+delete ✔
+
+5.Galeri
+tambah ✔
+edit ✔
+show ✔
+delete ✔
+
+6.inventaris
+tambah ✔
+edit ✔
+show ✔
+delete ✔
+
+7.Berita
+tambah ✔
+edit ✔
+show ✔
+delete ✔
+
+
+

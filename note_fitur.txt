@@ -11,17 +11,16 @@
     - edit ✔
     - hapus ✔
 
-3. Absensi ✖
+3. Absensi 
 - Pengelolaan
-    - tambah 
-    - edit 
-    - hapus 
+    - edit ✔
+    - hapus ✔
 
-4. Keuangan ✖
+4. Keuangan ✔
 - Pengelolaan
-    - tambah 
-    - edit 
-    - hapus 
+    - tambah ✔
+    - edit ✔
+    - hapus ✔
 
 5. Galeri ✔
 - Pengelolaan 
