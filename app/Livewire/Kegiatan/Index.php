@@ -37,7 +37,7 @@ class Index extends Component
             $query->where('judul', 'like', '%' . $this->search . '%')
                 ->orWhere('tanggal', 'like', '%' . $this->search . '%')
                 ->orWhere('status', 'like', '%' . $this->search . '%');
-        });
+        })->orderBy('status', 'desc');
 
         $total = $query->count(); // jumlah total hasil pencarian
 

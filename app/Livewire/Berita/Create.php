@@ -18,7 +18,6 @@ class Create extends Component
     public $status;
     public $tanggal;
 
-
     use WithFileUploads;
 
 
@@ -31,6 +30,7 @@ class Create extends Component
             'tanggal' => 'required|date',
             'foto' => 'nullable|image|max:4048',
         ];
+
         $messages = [
             'judul.required' => 'Judul harus diisi',
             'judul.min' => 'Judul minimal 2 karakter',
@@ -44,13 +44,13 @@ class Create extends Component
             'foto.image' => 'Foto harus berupa gambar',
             'foto.max' => 'Foto maksimal 4MB',
         ];
+
         $validated = $this->validate($rules, $messages);
 
         if ($this->foto) {
             $filename = $this->foto->store('', 'public');
             $validated['foto'] = '/uploads/' . $filename; // key harus cocok dengan nama field database
         }
-
 
         try {
             $berita = Auth::user()->news()->create($validated);
@@ -61,7 +61,7 @@ class Create extends Component
             return;
         }
 
-        return redirect()->route('galeri.index');
+        return redirect()->route('berita.index');
     }
 
     public function render()

@@ -59,7 +59,26 @@ class Update extends Component
             'jabatan'       => ['required', new \Illuminate\Validation\Rules\Enum(JabatanEnum::class)],
             'status'        => ['required', new \Illuminate\Validation\Rules\Enum(StatusAnggotaEnum::class)],
             'jenis_kelamin' => ['required', new \Illuminate\Validation\Rules\Enum(JenisKelamin::class)],
-            'foto'          => 'nullable|image|mimes:png,jpg,jpeg|max:4048',
+            'foto' => [
+                'nullable',
+                'image',
+                'max:4048',
+                function ($attribute, $value, $fail) {
+                    $image = @getimagesize($value->getRealPath());
+
+                    // Jika file bukan gambar, langsung gagal
+                    if ($image === false) {
+                        return $fail('File yang diupload harus berupa gambar.');
+                    }
+
+                    $width  = $image[0];
+                    $height = $image[1];
+
+                    if ($height >= $width) {
+                        $fail('Foto tidak boleh portrait. Harus berbentuk landscape.');
+                    }
+                },
+            ],
         ];
 
         $messages = [
@@ -74,9 +93,21 @@ class Update extends Component
             'pekerjaan.required'  => 'Pekerjaan harus diisi',
             'alamat.required'     => 'Alamat harus diisi',
             'no_telepon.required' => 'No telepon harus diisi',
+            'no_telepon.string'   => 'No telepon harus berupa string',
+            'no_telepon.max'      => 'No telepon maksimal 14 karakter',
+            'no_telepon.min'      => 'No telepon minimal 8 karakter',
+            'jabatan.required'    => 'Jabatan harus diisi',
+            'jabatan.enum'        => 'Jabatan tidak valid',
+            'status.required'     => 'Status harus diisi',
+            'status.enum'        => 'Status tidak valid',
+            'jenis_kelamin.required' => 'Jenis kelamin harus diisi',
+            'jenis_kelamin.enum' => 'Jenis kelamin tidak valid',
+            'image'                 => 'File :attribute harus berupa gambar.',
+            'foto.max'            => 'Ukuran foto maksimal 4MB',
         ];
 
         $validated = $this->validate($rules, $messages);
+
 
         $user = Auth::user();
 
