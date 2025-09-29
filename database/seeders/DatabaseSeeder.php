@@ -8,9 +8,8 @@ use App\Models\User;
 use App\Models\Galery;
 use App\Models\Activities;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use App\Models\Inventories;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 class DatabaseSeeder extends Seeder
 {
@@ -20,6 +19,7 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // User::factory(10)->create();
+
         User::create([
             'nama' => 'Goval',
             'umur' => 21,
@@ -32,8 +32,10 @@ class DatabaseSeeder extends Seeder
             'jenis_kelamin' => "laki laki",
             'email' => 'imadegoval726@gmail.com',
             'email_verified_at' => now(),
-            'password' => bcrypt('password'), // atau Hash::make('password')
+            'password' => bcrypt('password'),
+            // 'slug' => Str::random(12), // 👈 slug acak
         ]);
+
         User::create([
             'nama' => 'Aris',
             'umur' => 21,
@@ -46,8 +48,10 @@ class DatabaseSeeder extends Seeder
             'jenis_kelamin' => "laki laki",
             'email' => 'aris@gmail.com',
             'email_verified_at' => now(),
-            'password' => bcrypt('password'), // atau Hash::make('password')
+            'password' => bcrypt('password'),
+            // 'slug' => Str::random(12),
         ]);
+
         User::create([
             'nama' => 'Dek Mia',
             'umur' => 21,
@@ -60,8 +64,10 @@ class DatabaseSeeder extends Seeder
             'jenis_kelamin' => "laki laki",
             'email' => 'dek_mia@gmail.com',
             'email_verified_at' => now(),
-            'password' => bcrypt('password'), // atau Hash::make('password')
+            'password' => bcrypt('password'),
+            // 'slug' => Str::random(12),
         ]);
+
         User::create([
             'nama' => 'Tuangga',
             'umur' => 23,
@@ -74,8 +80,10 @@ class DatabaseSeeder extends Seeder
             'jenis_kelamin' => "laki laki",
             'email' => 'tuangga@gmail.com',
             'email_verified_at' => now(),
-            'password' => bcrypt('password'), // atau Hash::make('password')
+            'password' => bcrypt('password'),
+            // 'slug' => Str::random(12),
         ]);
+
         User::create([
             'nama' => 'Gabo',
             'umur' => 23,
@@ -88,13 +96,14 @@ class DatabaseSeeder extends Seeder
             'jenis_kelamin' => "laki laki",
             'email' => 'gabo@gmail.com',
             'email_verified_at' => now(),
-            'password' => bcrypt('password'), // atau Hash::make('password')
+            'password' => bcrypt('password'),
+            // 'slug' => Str::random(12),
         ]);
-        User::factory(10)->create();
-        Galery::factory(10)->create();
-        Activities::factory(10)->create();
-        Inventories::factory(10)->create();
-        News::factory(10)->create();
-        Cash::factory(10)->create();
+        // User::factory(10)->create();
+        // Galery::factory(10)->create();
+        // Activities::factory(10)->create();
+        // Inventories::factory(10)->create();
+        // News::factory(10)->create();
+        // Cash::factory(10)->create();
     }
 }

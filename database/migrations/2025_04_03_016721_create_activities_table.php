@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('foto')->nullable();
             $table->string('judul');
             $table->date('tanggal');
-            $table->text('keterangan');
+            $table->text('keterangan')->nullable();
             $table->enum('status', ['selesai', 'belum selesai']);
             $table->timestamps();
         });

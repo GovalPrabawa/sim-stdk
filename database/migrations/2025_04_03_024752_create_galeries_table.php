@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId('user_id')->constrained('users');
             $table->string('foto');
             $table->string('judul');
-            $table->string('keterangan');
+            $table->string('keterangan')->nullable();
             $table->date('tanggal');
             $table->enum('status', ['show', 'hide'])->default('show');
             $table->timestamps();
