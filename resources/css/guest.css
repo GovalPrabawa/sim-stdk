@@ -1,0 +1,56 @@
+/* @import 'bootstrap'; */
+@import "bootstrap/dist/css/bootstrap.min.css";
+
+.box-area {
+  width: 930px;
+}
+
+/*------------ Right box ------------*/
+.right-box {
+  padding: 40px 30px 40px 40px;
+}
+
+/*------------ Custom Placeholder ------------*/
+::placeholder {
+  font-size: 16px;
+}
+
+.rounded-4 {
+  border-radius: 20px;
+}
+
+.rounded-5 {
+  border-radius: 30px;
+}
+
+.left-box p {
+  font-size: 1.8rem;
+}
+
+.left-box small {
+  display: none;
+}
+
+/*------------ For small screens------------*/
+@media only screen and (max-width: 768px) {
+  .box-area {
+    margin: 0 10px;
+  }
+
+  .left-box {
+    height: 300px;
+    overflow: hidden;
+  }
+
+  .right-box {
+    padding: 20px;
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  .left-box p {
+    font-size: 1.3rem;
+  }
+}

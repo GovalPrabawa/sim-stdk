@@ -1,32 +1,59 @@
 @import 'bootstrap';
-
-:root {
-    --buttonAdd : #6246ea;
-    --buttonUpdate : #007bff;
-    --buttonDelete : #F7374F;
-    --buttonDetail : #ffd803;
-    --buttonVerifikasi : #ffd803;
-    --headline : #fffffe;
-    --paragraph : #a7a9be;
-    --cardbackgound :#272343;
-    --backgroundAll :#fffffe;
-}
-
-a {
-    text-decoration: none;
-}
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
 
 body {
-    background-color: #0f0e17 !important;
+    font-family: "Poppins", sans-serif;
+}
+
+.box {
+    border: 1px solid black;
+    min-height: 100px;
+    /* display: flex;
+    align-items: center;
+    justify-content: center; */
+    background-color: #f8f9fa;
 }
 
 
-@media(max-width: 991px) {
+#header {
+    width: 75%;
+}
+
+small {
+    font-size: 12px;
+    color: red;
+}
+
+
+/* Ukuran hp */
+@media (max-width: 767px) {
     .sidebar {
-        background-color: rgba(255,255,255, 0.15);
+        background-color: rgba(255, 255, 255, 0.15);
         backdrop-filter: blur(10px);
+    }
+
+    #header {
+        width: 100%;
+    }
+
+    .profile-img {
+        width: 70px !important;
+        height: 70px !important;
     }
 }
 
+/* ukuran tablet */
+@media (min-width: 768px) and (max-width: 991px) {
+    .sidebar {
+        background-color: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+    }
 
 
+}
+
+/* default ukuran */
+.profile-img {
+    width: 50px;
+    height: 50px;
+}
