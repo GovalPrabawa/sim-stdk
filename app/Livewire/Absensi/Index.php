@@ -2,42 +2,68 @@
 
 namespace App\Livewire\Absensi;
 
-use App\Enums\statusAbsensi;
 use App\Models\User;
 use Livewire\Component;
+use App\Models\Activity;
+use App\Models\Activities;
+use App\Models\Attendance;
 use App\Models\Attendances;
+use Livewire\WithPagination;
 use Illuminate\Support\Facades\Log;
 
 class Index extends Component
 {
-    public $selected_users = [];
-    public $activity_id = 1;
-    public $tanggal;
-    public $status;
+    use WithPagination;
 
-    public function save()
+    public $search = '';
+    public $perPage = 10;
+
+    public $activity_id;
+
+    public $showDeleteModal = false;
+    public $showEmptyModal = false;
+
+    public function delete_confirmation($id)
     {
-        foreach ($this->selected_users as $userId => $checked) {
-            if ($checked) {
-                $user = User::find($userId);
-                if ($user) {
-                    // tambah absensi di activity
-                    Attendances::create([
-                        'user_id' => $user->id,
-                        'activity_id' => "1",
-                        'status' => statusAbsensi::Hadir,
-                    ]);
-                }
+        // $this->activity_id = $id;
+
+        // $activity = Activities::with('absensi')->find($id);
+        if ($id != '') {
+            $this->activity_id = $id;
+        }
+    }
+
+    public function delete()
+    {
+        if ($this->activity_id) {
+            $activity = Activities::find($this->activity_id);
+
+            if ($activity) {
+                $activity->absensi()->delete();
+                flash()->success('Data absensi berhasil dihapus');
             }
         }
-        session()->flash('message', 'Absensi berhasil disimpan.');
     }
 
     public function render()
     {
-        $users = User::All();
+        $activities = Activities::query()
+            ->when($this->search, function ($query) {
+                $query->where('judul', 'like', '%' . $this->search . '%')
+                    ->orWhere('status', 'like', '%' . $this->search . '%');
+            })
+            ->withCount([
+                'absensi as jumlah_hadir' => fn($q) => $q->where('status', 'hadir'),
+                'absensi as jumlah_tidak_hadir' => fn($q) => $q->where('status', 'tidak hadir'),
+            ])
+            ->orderBy('tanggal', 'desc')
+            ->paginate($this->perPage);
+
         return view('livewire.absensi.index', [
-            'users' => $users
+            'activities' => $activities,
+            'total' => $activities->total(),
+            'start' => $activities->firstItem(),
+            'end' => $activities->lastItem(),
         ]);
     }
 }
