@@ -14,6 +14,7 @@
     <link href="https://cdn.lineicons.com/5.0/lineicons.css" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
     <link href='https://unpkg.com/boxicons@2.1.4/dist/boxicons.js' rel='stylesheet'>
+    <link rel="icon" type="image/png" href="{{ asset('img/stdk-logo-2.png') }}">
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"
         integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
@@ -21,10 +22,10 @@
     @livewireStyles
 </head>
 
-<body>
+<body style="font-family: Poppins, sans-serif;">
     <div class="wrapper">
         <x-sidebar />
-        <main class="p-3 main " id="main">
+        <main class="p-md-3 ps-2 main " id="main">
             {{ $slot }}
         </main>
     </div>

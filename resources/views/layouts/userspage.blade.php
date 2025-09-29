@@ -14,6 +14,8 @@
     <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
     <link href="https://cdn.lineicons.com/5.0/lineicons.css" rel="stylesheet" />
     <link href='https://unpkg.com/boxicons@2.1.4/dist/boxicons.js' rel='stylesheet'>
+    <link rel="icon" type="image/png" href="{{ asset('img/stdk-logo-2.png') }}">
+
     @vite(['resources/js/app.js', 'resources/css/landingpage.css'])
     @livewireStyles
 </head>
