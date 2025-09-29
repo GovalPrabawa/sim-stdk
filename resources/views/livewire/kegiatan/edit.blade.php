@@ -18,55 +18,46 @@
                                 <div class="mb-3 col-md-6 col-sm-12">
                                     <label for="judul" class="form-label">Judul
                                         Kegiatan</label>
-                                    <input type="text" class="form-control" id="judul" wire:model='judul'>
-                                    <div style="color: red; font-size: 12px">
-                                        @error('judul')
-                                            <small class="text-danger">{{ $message }}</small>
-                                        @enderror
-                                    </div>
+                                    <input type="text" class="form-control @error('judul') is-invalid @enderror"
+                                        id="judul" wire:model='judul'>
+                                    @error('judul')
+                                        <small class="text-danger">{{ $message }}</small>
+                                    @enderror
                                 </div>
                                 <div class="mb-3 col-md-6">
                                     <label for="tanggal" class="form-label">Tanggal</label>
-                                    <input type="date" class="form-control" id="tanggal" wire:model='tanggal'>
-                                    <div style="color: red; font-size: 12px">
-                                        @error('tanggal')
-                                            <small class="text-danger">{{ $message }}</small>
-                                        @enderror
-                                    </div>
+                                    <input type="string" class="form-control @error('tanggal') is-invalid @enderror"
+                                        id="tanggal" wire:model='tanggal'>
+                                    @error('tanggal')
+                                        <small class="text-danger">{{ $message }}</small>
+                                    @enderror
                                 </div>
                                 <div class="mb-3 col-md-6">
                                     <label for="status" class="form-label">Status</label>
                                     <select class="form-select" id="status" wire:model='status'>
-                                        <option selected>Pilih Status</option>
                                         @foreach (App\Enums\StatusKegiatanEnum::cases() as $status)
                                             <option value="{{ $status->value }}">{{ $status->value }}</option>
                                         @endforeach
                                     </select>
-                                    <div style="color: red; font-size: 12px">
-                                        @error('status')
-                                            <small class="text-danger">{{ $message }}</small>
-                                        @enderror
-                                    </div>
+                                    @error('status')
+                                        <small class="text-danger">{{ $message }}</small>
+                                    @enderror
                                 </div>
 
                                 <div class="mb-3 col-md-6">
                                     <label for="foto" class="form-label">Foto</label>
                                     <input class="form-control" type="file" id="foto" wire:model='foto'>
-                                    <div style="color: red; font-size: 12px">
-                                        @error('foto')
-                                            <small class="text-danger">{{ $message }}</small>
-                                        @enderror
-                                    </div>
+                                    @error('foto')
+                                        <small class="text-danger">{{ $message }}</small>
+                                    @enderror
                                 </div>
 
                                 <div class="mb-3 col-md-12" wire:ignore>
                                     <label for="keterangan" class="form-label">Deskripsi</label>
                                     <textarea id="summernote" name="keterangan" class="form-control" wire:model="keterangan"></textarea>
-                                    <div style="color: red; font-size: 12px">
-                                        @error('keterangan')
-                                            <small class="text-danger">{{ $message }}</small>
-                                        @enderror
-                                    </div>
+                                    @error('keterangan')
+                                        <small class="text-danger">{{ $message }}</small>
+                                    @enderror
                                 </div>
 
                                 <div class="mt-1 justify-content-between d-flex">
@@ -88,17 +79,14 @@
     <script>
         $(document).ready(function() {
             $('#summernote').summernote({
-                placeholder: 'Hello Bootstrap 5',
+
                 tabsize: 2,
                 height: 100,
                 toolbar: [
-                    ['style', ['style']],
                     ['font', ['bold', 'underline', 'clear']],
                     ['color', ['color']],
                     ['para', ['ul', 'ol', 'paragraph']],
-                    ['table', ['table']],
-                    ['insert', ['link', 'picture', 'video']],
-                    ['view', ['fullscreen', 'codeview', 'help']]
+
                 ]
             });
 

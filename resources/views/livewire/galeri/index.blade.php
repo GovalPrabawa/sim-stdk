@@ -5,8 +5,8 @@
         </x-slot:logout>
     </x-header>
 
-    <div class="p-3">
-        <div class="col-md-12 d-flex justify-content-between">
+    <div class="p-md-3 ps-2">
+        <div class="col-md-12 d-md-flex d-sm-block justify-content-between">
             @if (Auth::user()->hasManagementRoleForGaleri())
                 <x-button class="mb-2 button-add">
                     <a href="{{ route('galeri.create') }}">Tambah Foto</a>
@@ -16,8 +16,8 @@
         <div class="pb-5">
             <div class="p-2 border shadow-table rounded-3">
                 <div class="pt-2 col-md-12">
-                    <div class="d-flex justify-content-between">
-                        <div class="mb-3 col-md-8 text-start">
+                    <div class="row">
+                        <div class="mb-3 col-md-8 col-sm-12 text-start">
                             <div class="align-items-center d-flex col-md-2">
                                 <div>Show</div>
                                 <select wire:model.live="perPage" class="mx-2 form-select form-select-sm"
@@ -31,14 +31,14 @@
                                 <div>Entries</div>
                             </div>
                         </div>
-                        <div class="col-md-4 text-end">
+                        <div class="col-md-4 col-sm-12 text-start text-md-end">
                             <label for="search" class="form-label">Search:</label>
                             <input type="text" id="search" class="form-control d-inline-block form-select-sm"
                                 style="width: 200px;" wire:model.live.debounce.300ms="search">
                         </div>
                     </div>
                 </div>
-                <div class="pb-3 col-md-12">
+                <div class="pb-3 mt-2 mt-md-0 col-md-12 table-responsive">
                     <table class="table table-sortable table-bordered ">
                         <thead class="">
                             <tr>
@@ -51,13 +51,21 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @foreach ($items as $key => $item)
+                            @forelse ($items as $key => $item)
                                 <tr wire:key="{{ $item->id }}">
                                     <td>{{ $items->firstItem() + $key }}</td>
                                     <td>{!! Str::limit($item->judul, 40) !!}</td>
                                     <td>{{ $item->keterangan }}</td>
                                     <td>{{ \Carbon\Carbon::parse($item->tanggal)->format('d/m/Y') }}</td>
-                                    <td>{{ $item->status->label() }}</td>
+                                    {{-- <td>{{ $item->status->label() }}</td> --}}
+                                    <td>
+                                        @if ($item->status === \App\Enums\StatusEnum::Show)
+                                            <span class="badge bg-success">{{ $item->status->label() }}</span>
+                                        @elseif ($item->status === \App\Enums\StatusEnum::Hide)
+                                            <span class="badge bg-danger">{{ $item->status->label() }}</span>
+                                        @endif
+                                    </td>
+
                                     <td>
                                         {{-- button detail --}}
                                         <button class="mr-1 mb-md-1 button btn-detail">
@@ -109,7 +117,11 @@
                                         @endif
                                     </td>
                                 </tr>
-                            @endforeach
+                            @empty
+                                <tr>
+                                    <td colspan="6" class="text-center fw-medium">Belum ada data galeri</td>
+                                </tr>
+                            @endforelse
                         </tbody>
                     </table>
                     <div class="mx-2 mt-2 d-flex justify-content-between align-items-center">
