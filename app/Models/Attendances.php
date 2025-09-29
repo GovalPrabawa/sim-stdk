@@ -26,6 +26,6 @@ class Attendances extends Model
 
     public function activity()
     {
-        return $this->belongsTo(Activities::class);
+        return $this->belongsTo(Activities::class, 'activity_id', 'id');
     }
 }

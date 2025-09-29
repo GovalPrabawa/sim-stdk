@@ -19,7 +19,7 @@ class News extends Model
         'judul',
         'users_id',
         'keterangan',
-        'tampilkan',
+        'status',
         'tanggal',
         'foto',
     ];

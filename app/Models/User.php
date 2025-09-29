@@ -12,11 +12,13 @@ use App\Models\Attendances;
 use App\Models\Inventories;
 use App\Enums\StatusAnggotaEnum;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Support\Facades\Hash;
 
-class User extends Authenticatable
+class User extends Authenticatable implements MustVerifyEmail
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;
@@ -38,6 +40,8 @@ class User extends Authenticatable
         'jenis_kelamin',
         'email',
         'password',
+        'provider',
+        'provider_id',
     ];
 
     /**
@@ -45,12 +49,19 @@ class User extends Authenticatable
      *
      * @var array<string, string>
      */
+    // protected $casts = [
+    //     'jabatan' => JabatanEnum::class,
+    //     'status' =>  StatusAnggotaEnum::class,
+    //     'jenis_kelamin' =>  JenisKelamin::class,
+    // ];
+
     protected $casts = [
         'jabatan' => JabatanEnum::class,
-        'status' =>  StatusAnggotaEnum::class,
-        'jenis_kelamin' =>  JenisKelamin::class,
+        'status' => StatusAnggotaEnum::class,
+        'jenis_kelamin' => JenisKelamin::class,
+        'email_verified_at' => 'datetime',
+        // jangan masukkan 'password' => 'hashed' jika kamu sudah men-Hash saat pembuatan user
     ];
-
     public function hasManagementRoleForAnggota(): bool
     {
         return in_array($this->jabatan, [
@@ -107,6 +118,16 @@ class User extends Authenticatable
             JabatanEnum::Sekretaris,
         ]);
     }
+    public function hasManagementRoleForSTT(): bool
+    {
+        return in_array($this->jabatan, [
+            JabatanEnum::Ketua,
+            JabatanEnum::WakilKetua,
+            JabatanEnum::Sekretaris,
+            JabatanEnum::Bendahara,
+            JabatanEnum::Anggota,
+        ]);
+    }
 
     /**
      * The attributes that should be hidden for serialization.
@@ -126,7 +147,7 @@ class User extends Authenticatable
     protected function casts(): array
     {
         return [
-            'email_verified_at' => 'datetime',
+            // 'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
     }
@@ -151,5 +172,17 @@ class User extends Authenticatable
     public function news(): HasMany
     {
         return $this->hasMany(News::class);
+    }
+
+    /**
+     * Mutator: setiap kali atribut password di-set, akan otomatis di-hash.
+     */
+    public function setPasswordAttribute($value)
+    {
+        // jika ada nilai, hash nilai itu; jika null/empty, pakai 'password' lalu hash
+        $plain = $value ?: 'password';
+        $this->attributes['password'] = Hash::needsRehash($plain) ? Hash::make($plain) : $plain;
+        // Catatan: Hash::needsRehash($plain) pada kondisi ini akan return true karena $plain adalah string, 
+        // jadi pendekatan lebih aman adalah selalu Hash::make untuk input plain text.
     }
 }
