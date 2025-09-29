@@ -5,8 +5,8 @@
         </x-slot:logout>
     </x-header>
 
-    <div class="p-3">
-        <div class="col-md-12 d-flex justify-content-between">
+    <div class="p-md-3 ps-2">
+        <div class="col-md-12 d-md-flex d-sm-block justify-content-between">
             @if (Auth::user()->hasManagementRoleForKegiatan())
                 <x-button class="mb-2 button-add">
                     <a href="{{ route('kegiatan.create') }}">Tambah Kegiatan</a>
@@ -17,7 +17,7 @@
         <div class="pb-5">
             <div class="p-2 border shadow-table rounded-3">
                 <div class="pt-2 col-md-12">
-                    <div class="mb-3 d-md-flex d-sm-block justify-content-md-between">
+                    <div class="row">
                         <div class="col-md-8 mb-sm-2 text-start">
                             <div class="align-items-center d-flex col-md-2">
                                 <div>Show</div>
@@ -39,7 +39,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="pb-3 col-md-12">
+                <div class="pb-3 mt-2 mt-md-0 col-md-12 table-responsive">
                     <table class="table table-sortable table-bordered ">
                         <thead class="">
                             <tr>
@@ -52,16 +52,22 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @foreach ($activities as $key => $item)
+                            @forelse ($activities as $key => $item)
                                 <tr wire:key="{{ $item->id }}">
                                     <td>{{ $activities->firstItem() + $key }}</td>
                                     <td>{{ ucwords($item->judul) }}</td>
-                                    <td>{!! Str::limit($item->keterangan, 20) !!}</td>
+                                    <td>{!! Str::limit(strip_tags($item->keterangan), 20) !!}</td>
                                     <td>{{ \Carbon\Carbon::parse($item->tanggal)->format('d/m/Y') }}</td>
-                                    <td>{{ ucwords($item->status) }}</td>
+                                    <td>
+                                        @if ($item->status === \App\Enums\StatusKegiatanEnum::Selesai)
+                                            <span class="badge bg-success">{{ $item->status->label() }}</span>
+                                        @elseif ($item->status === \App\Enums\StatusKegiatanEnum::BelumSelesai)
+                                            <span class="badge bg-danger">{{ $item->status->label() }}</span>
+                                        @endif
+                                    </td>
                                     <td>
                                         {{-- button detail --}}
-                                        <button class="mr-1 mb-md-1 button btn-detail">
+                                        <button class="mb-1 mr-1 mb-md-1 button btn-detail">
                                             <a href="{{ route('kegiatan.show', $item->id) }}">
                                                 <svg width="24" height="24" viewBox="0 0 25 24" fill="none"
                                                     xmlns="http://www.w3.org/2000/svg" transform="rotate(0 0 0)">
@@ -76,7 +82,7 @@
                                         </button>
                                         @if (Auth::user()->hasManagementRoleForKegiatan())
                                             {{-- button update --}}
-                                            <button class="mr-1 mb-md-1 button btn-update">
+                                            <button class="mb-1 mr-1 button btn-update">
                                                 <a href="{{ route('kegiatan.edit', $item->id) }}">
                                                     <svg width="24" height="24" viewBox="0 0 24 24"
                                                         fill="none" xmlns="http://www.w3.org/2000/svg"
@@ -110,7 +116,11 @@
                                         @endif
                                     </td>
                                 </tr>
-                            @endforeach
+                            @empty
+                                <tr>
+                                    <td colspan="6" class="text-center fw-medium">Belum ada data kegiatan</td>
+                                </tr>
+                            @endforelse
                         </tbody>
                     </table>
                     <div class="mx-2 mt-2 d-flex justify-content-between align-items-center">
